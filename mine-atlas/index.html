@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="favicon.png" />
+    <title>环球扫雷 – 经典扫雷与环球探索 | MineAtlas</title>
+    <meta
+      name="description"
+      content="经典扫雷、纯推理棋盘、互动学院与每日挑战，逐局解锁旅行明信片。无需注册，离线也能玩。Play classic Minesweeper and No-Guess puzzles, learn with interactive lessons, and unlock illustrated travel postcards. No account required; play offline." />
+    <link rel="canonical" href="https://zcsstar.github.io/mine-atlas/" />
+    <link rel="alternate" hreflang="zh-Hans" href="https://zcsstar.github.io/mine-atlas/?lang=zh" />
+    <link rel="alternate" hreflang="en" href="https://zcsstar.github.io/mine-atlas/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://zcsstar.github.io/mine-atlas/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://zcsstar.github.io/mine-atlas/" />
+    <meta property="og:title" content="环球扫雷 / MineAtlas – Classic Minesweeper & World Tour" />
+    <meta
+      property="og:description"
+      content="每一步推理，都是一次探索。Every puzzle takes you somewhere new." />
+    <meta property="og:image" content="https://zcsstar.github.io/mine-atlas/img/icon.png" />
+    <meta name="theme-color" content="#f4eee2" />
+    <style>
+      :root {
+        --paper: #f4eee2;
+        --surface: #fbf7ef;
+        --sunken: #eee5d4;
+        --ink: #1e3246;
+        --muted: #5a6775;
+        --line: #e1d6c3;
+        --accent: #b5522e;
+        --accent-ink: #a3471f;
+        --sea: #2a7f75;
+        --sea-ink: #236c63;
+      }
+      html,
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family:
+          -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto,
+          'Helvetica Neue', Arial, sans-serif;
+        line-height: 1.65;
+        font-size: 16px;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        background:
+          radial-gradient(
+              circle at 50% 140px,
+              rgba(69, 203, 210, 0.22),
+              rgba(69, 203, 210, 0) 320px
+            )
+            no-repeat,
+          var(--paper);
+      }
+      main {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 1rem 16px 3rem;
+      }
+      .bar {
+        display: flex;
+        justify-content: flex-end;
+      }
+      .lang {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 0.35rem 0.9rem;
+        min-height: 36px;
+        font: inherit;
+        font-size: 0.9rem;
+        cursor: pointer;
+      }
+      .hero {
+        text-align: center;
+        padding: 1.25rem 0 0.5rem;
+      }
+      .hero img {
+        width: 112px;
+        height: 112px;
+        border-radius: 26px;
+        box-shadow: 0 10px 28px rgba(30, 50, 70, 0.22);
+      }
+      h1 {
+        font-size: 2.25rem;
+        margin: 1rem 0 0.25rem;
+        letter-spacing: 0.02em;
+      }
+      .tagline {
+        font-size: 1.3rem;
+        font-weight: 800;
+        margin: 0 0 0.75rem;
+      }
+      .tagline em {
+        font-style: normal;
+        background: linear-gradient(transparent 62%, rgba(233, 167, 92, 0.5) 62%);
+      }
+      .lead {
+        max-width: 36rem;
+        margin: 0 auto 1.5rem;
+        color: var(--muted);
+      }
+      .stores {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      .store {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: var(--accent);
+        color: #ffffff;
+        font-weight: 800;
+        text-decoration: none;
+        padding: 0.8rem 1.4rem;
+        border-radius: 16px;
+        min-height: 48px;
+        min-width: 200px;
+        box-sizing: border-box;
+        box-shadow: 0 6px 16px rgba(181, 82, 46, 0.25);
+      }
+      .store.secondary {
+        background: var(--sunken);
+        color: var(--ink);
+        box-shadow: none;
+      }
+      .store svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+        flex: 0 0 auto;
+      }
+      .store:focus-visible,
+      .lang:focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 2px;
+      }
+      .note {
+        color: var(--muted);
+        font-size: 0.9rem;
+        margin: 0.75rem 0 0;
+      }
+      .positioning {
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+      }
+      .badges {
+        color: var(--sea-ink);
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin: 0 0 0.5rem;
+      }
+      .screens {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+        padding: 1.5rem 16px 0.75rem;
+        margin: 0 -16px;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 16px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .screens figure {
+        flex: 0 0 auto;
+        width: min(220px, 60vw);
+        margin: 0;
+        scroll-snap-align: start;
+      }
+      .screens img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 22px;
+        border: 6px solid var(--ink);
+        box-sizing: border-box;
+        box-shadow: 0 10px 24px rgba(30, 50, 70, 0.18);
+        background: var(--surface);
+      }
+      .screens figcaption {
+        text-align: center;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-top: 0.6rem;
+      }
+      .cards {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding: 1.75rem 16px 0.75rem;
+        margin: 0 -16px;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 16px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .cards figure {
+        flex: 0 0 auto;
+        width: min(300px, 78vw);
+        margin: 0;
+        background: var(--surface);
+        border-radius: 18px;
+        padding: 8px 8px 0.6rem;
+        scroll-snap-align: start;
+        box-shadow: 0 6px 18px rgba(30, 50, 70, 0.12);
+      }
+      .cards img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+      }
+      .cards figcaption {
+        text-align: center;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-top: 0.4rem;
+      }
+      .hint {
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+        margin: 0;
+      }
+      h2 {
+        font-size: 1.35rem;
+        margin: 2.25rem 0 0.75rem;
+        text-align: center;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 12px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .features li {
+        background: var(--surface);
+        border-radius: 18px;
+        padding: 1rem 1.1rem;
+        border-top: 4px solid var(--sea);
+      }
+      .features strong {
+        display: block;
+        font-size: 1.05rem;
+        margin-bottom: 0.25rem;
+      }
+      .features span {
+        color: var(--muted);
+      }
+      .price {
+        background: var(--sunken);
+        border-radius: 18px;
+        padding: 1rem 1.1rem;
+        margin: 1.25rem 0 0;
+        text-align: center;
+      }
+      .price strong {
+        color: var(--accent-ink);
+      }
+      .price p {
+        margin: 0.35rem 0;
+      }
+      .support h2 {
+        text-align: left;
+        font-size: 1.1rem;
+      }
+      a {
+        color: var(--sea-ink);
+      }
+      .store,
+      .store:visited {
+        color: #ffffff;
+        text-decoration: none;
+      }
+      .store.secondary,
+      .store.secondary:visited {
+        color: var(--ink);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (min-width: 720px) {
+        .screens {
+          justify-content: center;
+          overflow: visible;
+          margin: 0;
+          padding: 1.75rem 0 0.75rem;
+        }
+        .cards {
+          flex-wrap: wrap;
+          justify-content: center;
+          overflow: visible;
+          margin: 0;
+          padding: 2rem 0 0.75rem;
+        }
+        .cards figure {
+          width: 210px;
+        }
+        .hint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="apple" viewBox="0 0 24 24">
+        <path
+          d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.64.8-3.33.8-.69 0-1.74-.78-2.86-.76-1.47.02-2.83.86-3.59 2.17-1.53 2.65-.39 6.58 1.1 8.73.73 1.05 1.6 2.23 2.73 2.19 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.07 2.65-2.13.84-1.22 1.18-2.4 1.2-2.46-.03-.01-2.3-.88-2.3-3.48zM14.2 6.13c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.68-.92 2.68.97.07 1.96-.49 2.56-1.23z" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path d="M4 2.8v18.4c0 .5.5.8.9.6L21 12.6c.4-.2.4-.9 0-1.1L4.9 2.2c-.4-.2-.9.1-.9.6z" />
+      </symbol>
+    </svg>
+    <main>
+      <div class="bar">
+        <button class="lang" type="button" id="lang">English</button>
+      </div>
+
+      <section lang="zh-CN" data-lang="zh">
+        <div class="hero">
+          <img src="img/icon.png" alt="环球扫雷图标" width="112" height="112" />
+          <h1>环球扫雷</h1>
+          <p class="tagline">每一步推理，<em>都是一次探索。</em></p>
+          <p class="positioning">经典扫雷，一场随时出发的环球之旅。</p>
+          <p class="lead">
+            从新西兰出发，逐局解锁世界各地的风景与故事。用逻辑解开谜题，收集精美的旅行明信片，在自己的节奏里探索世界。
+          </p>
+          <p class="badges">免费游玩 · 无需注册 · 支持离线游戏</p>
+          <div class="stores" hidden>
+            <a class="store" data-store="ios" hidden
+              ><svg aria-hidden="true"><use href="#apple" /></svg>在 App Store 下载</a
+            >
+            <a class="store secondary" data-store="android" hidden
+              ><svg aria-hidden="true"><use href="#play" /></svg>在 Google Play 下载</a
+            >
+          </div>
+          <p class="note" data-soon>即将登陆 App Store 和 Google Play。</p>
+        </div>
+
+        <div class="screens" aria-label="游戏截图">
+          <figure>
+            <img
+              src="img/screen-hint-zh.webp"
+              alt="经典模式的纯推理棋盘，提示卡讲解为什么这两格一定是雷"
+              width="540"
+              height="1180" />
+            <figcaption>会讲道理的提示</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/screen-tour-zh.webp"
+              alt="环游世界奥克兰站的一局，翻开的格子下面露出风景插画"
+              width="540"
+              height="1180" />
+            <figcaption>每赢一局，揭开一片风景</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/screen-academy-zh.webp"
+              alt="扫雷学院的一课：认出地雷"
+              width="540"
+              height="1180"
+              loading="lazy" />
+            <figcaption>扫雷学院，循序渐进</figcaption>
+          </figure>
+        </div>
+
+        <div class="cards" aria-label="环游世界的明信片">
+          <figure>
+            <img
+              src="img/nz_milford-sound.webp"
+              alt="新西兰米尔福德峡湾的插画"
+              width="720"
+              height="480" />
+            <figcaption>米尔福德峡湾 · 新西兰</figcaption>
+          </figure>
+          <figure>
+            <img src="img/jp_mount-fuji.webp" alt="日本富士山的插画" width="720" height="480" />
+            <figcaption>富士山 · 日本</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/fr_paris.webp"
+              alt="法国巴黎的插画"
+              width="720"
+              height="480"
+              loading="lazy" />
+            <figcaption>巴黎 · 法国</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/nz_rotorua.webp"
+              alt="新西兰罗托鲁瓦的插画"
+              width="720"
+              height="480"
+              loading="lazy" />
+            <figcaption>罗托鲁瓦 · 新西兰</figcaption>
+          </figure>
+        </div>
+        <p class="hint">← 滑动探索更多风景 →</p>
+
+        <h2>熟悉的扫雷，不一样的旅程</h2>
+        <ul class="features">
+          <li>
+            <strong>环游世界</strong
+            ><span
+              >每完成一局，就揭开明信片的一部分，解锁一段旅途见闻。走完一站，收获完整的风景与故事；还可以聆听旅途见闻，让游戏成为一场轻松的文化探索。</span
+            >
+          </li>
+          <li>
+            <strong>经典扫雷</strong
+            ><span
+              >从初级、中级到高级和自定义棋盘，随时开启熟悉的挑战。选择纯推理模式，无需碰运气，依靠逻辑完成棋盘。</span
+            >
+          </li>
+          <li>
+            <strong>扫雷学院</strong
+            ><span
+              >从认识第一个数字，到掌握进阶推理技巧，互动课程与规则训练带你循序渐进。遇到难题时，提示不仅告诉你下一步，还解释背后的逻辑。</span
+            >
+          </li>
+          <li>
+            <strong>每日挑战</strong
+            ><span
+              >每天一张新棋盘，同一天大家玩的是同一盘。周一最轻松，一天比一天难，周日是一周里最大的一盘。在日历上记录每日进度与连续挑战天数，享受一点一滴的进步。</span
+            >
+          </li>
+          <li>
+            <strong>按自己的节奏玩</strong
+            ><span
+              >色觉友好的数字配色、高对比度模式、大字体与精确点按，让棋盘更易辨认和操作。无需账号，游戏和进度保存在本地，旅途中没有网络也能继续玩。</span
+            >
+          </li>
+        </ul>
+
+        <h2>免费畅玩，一次买断</h2>
+        <div class="price">
+          <p>经典扫雷、环游世界、扫雷学院和当天的每日挑战都可以免费玩，免费版含广告。</p>
+          <p><strong>选择高级版，一次购买，无需订阅：</strong></p>
+          <p>
+            移除广告 · 不限次数的提示 · 环游世界里复活不用看广告 · 补玩往期每日挑战 ·
+            解锁全部棋盘主题
+          </p>
+          <p class="muted">核心游戏支持离线运行；广告、购买和恢复购买需要网络连接。</p>
+        </div>
+
+        <div class="support">
+          <h2>支持与反馈</h2>
+          <p>
+            有问题，或想推荐一个值得探索的地方？欢迎发邮件至
+            <a href="mailto:nzcheez@gmail.com">nzcheez@gmail.com</a>，也可以通过 App 内的「设置 ›
+            提建议」联系我们。
+          </p>
+          <p><a href="privacy/">隐私政策</a></p>
+        </div>
+      </section>
+
+      <section lang="en" data-lang="en" hidden>
+        <div class="hero">
+          <img src="img/icon.png" alt="MineAtlas icon" width="112" height="112" />
+          <h1>MineAtlas</h1>
+          <p class="tagline">Every puzzle takes you <em>somewhere new.</em></p>
+          <p class="positioning">Classic Minesweeper meets a world of discovery.</p>
+          <p class="lead">
+            Start in New Zealand and uncover beautiful destinations, one puzzle at a time. Solve
+            with logic, collect illustrated travel postcards and discover the stories behind each
+            place — all at your own pace.
+          </p>
+          <p class="badges">Free to play · No account required · Offline gameplay</p>
+          <div class="stores" hidden>
+            <a class="store" data-store="ios" hidden
+              ><svg aria-hidden="true"><use href="#apple" /></svg>Download on the App Store</a
+            >
+            <a class="store secondary" data-store="android" hidden
+              ><svg aria-hidden="true"><use href="#play" /></svg>Get it on Google Play</a
+            >
+          </div>
+          <p class="note" data-soon>Coming soon to the App Store and Google Play.</p>
+        </div>
+
+        <div class="screens" aria-label="Screenshots">
+          <figure>
+            <img
+              src="img/screen-hint-en.webp"
+              alt="A No-Guess board in Classic, with a hint explaining why two cells must be mines"
+              width="540"
+              height="1180" />
+            <figcaption>Hints that explain</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/screen-tour-en.webp"
+              alt="A World Tour game in Auckland, the illustration showing under the opened cells"
+              width="540"
+              height="1180" />
+            <figcaption>Every win reveals a little more</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/screen-academy-en.webp"
+              alt="An Academy lesson: Finding mines"
+              width="540"
+              height="1180"
+              loading="lazy" />
+            <figcaption>Learn step by step</figcaption>
+          </figure>
+        </div>
+
+        <div class="cards" aria-label="World Tour postcards">
+          <figure>
+            <img
+              src="img/nz_milford-sound.webp"
+              alt="An illustration of Milford Sound, New Zealand"
+              width="720"
+              height="480" />
+            <figcaption>Milford Sound · New Zealand</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/jp_mount-fuji.webp"
+              alt="An illustration of Mount Fuji, Japan"
+              width="720"
+              height="480" />
+            <figcaption>Mount Fuji · Japan</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/fr_paris.webp"
+              alt="An illustration of Paris, France"
+              width="720"
+              height="480"
+              loading="lazy" />
+            <figcaption>Paris · France</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="img/nz_rotorua.webp"
+              alt="An illustration of Rotorua, New Zealand"
+              width="720"
+              height="480"
+              loading="lazy" />
+            <figcaption>Rotorua · New Zealand</figcaption>
+          </figure>
+        </div>
+        <p class="hint">← Swipe to explore more →</p>
+
+        <h2>Familiar puzzles. New horizons.</h2>
+        <ul class="features">
+          <li>
+            <strong>World Tour</strong
+            ><span
+              >Every win reveals another piece of an illustrated postcard and a new travel story.
+              Finish a stop to see the whole picture and read its story, or listen to the travel
+              notes read aloud.</span
+            >
+          </li>
+          <li>
+            <strong>Classic Minesweeper</strong
+            ><span
+              >Choose Beginner, Intermediate, Expert or Custom boards and enjoy the familiar game.
+              With No-Guess mode, you can solve the board using logic instead of luck.</span
+            >
+          </li>
+          <li>
+            <strong>Minesweeper Academy</strong
+            ><span
+              >Learn from your very first number with interactive lessons and pattern practice. When
+              you get stuck, explanatory hints show the reasoning behind the next move, not just the
+              answer.</span
+            >
+          </li>
+          <li>
+            <strong>Daily Challenge</strong
+            ><span
+              >A new puzzle every day, the same board for everyone on the same date: gentle on
+              Monday, harder each day to Saturday, and the biggest board of the week on Sunday.
+              Follow your progress and keep track of your streak on the calendar.</span
+            >
+          </li>
+          <li>
+            <strong>Play at your own pace</strong
+            ><span
+              >Colour-vision-friendly numbers, a high-contrast mode, larger text and precision
+              tapping help you see and play the board comfortably. No account required. Your games
+              and progress are stored on your device, so you can keep playing offline.</span
+            >
+          </li>
+        </ul>
+
+        <h2>Free to play. One-time Premium.</h2>
+        <div class="price">
+          <p>
+            Classic, World Tour, the Academy and today's Daily Challenge are free to play, with ads
+            in the free version.
+          </p>
+          <p><strong>Upgrade once to Premium. No subscription.</strong></p>
+          <p>
+            No ads · Unlimited hints · World Tour revives without ads · Past Daily Challenges · All
+            board themes
+          </p>
+          <p class="muted">
+            Core gameplay works offline. Ads, purchases and restoring a purchase need an internet
+            connection.
+          </p>
+        </div>
+
+        <div class="support">
+          <h2>Support &amp; feedback</h2>
+          <p>
+            Have a question or a place you'd love to explore? Email
+            <a href="mailto:nzcheez@gmail.com">nzcheez@gmail.com</a>, or use Settings › Suggest a
+            place or a feature in the app.
+          </p>
+          <p><a href="privacy/#en">Privacy policy</a></p>
+        </div>
+      </section>
+
+      <p class="muted">© 2026 Chi Zhang</p>
+    </main>
+    <script>
+      (function () {
+        // The store pages, filled in once each is live; until then the page says "coming soon".
+        var STORES = { ios: '', android: '' };
+        var ua = navigator.userAgent || '';
+        var phone = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : null;
+        var params = new URLSearchParams(location.search);
+        // The QR code on a shared postcard (D-073) opens ?qr: a phone goes straight to its store.
+        if (params.has('qr') && phone && STORES[phone]) {
+          location.replace(STORES[phone]);
+          return;
+        }
+        document.querySelectorAll('[data-store]').forEach(function (a) {
+          var url = STORES[a.getAttribute('data-store')];
+          if (!url) {
+            a.hidden = true;
+            return;
+          }
+          a.href = url;
+          a.hidden = false;
+          a.parentNode.hidden = false;
+        });
+        if (STORES.ios || STORES.android) {
+          document.querySelectorAll('[data-soon]').forEach(function (el) {
+            el.hidden = true;
+          });
+        }
+
+        // One language at a time: ?lang=, then the browser's, Chinese by default.
+        var param = params.get('lang');
+        var browser = (navigator.language || 'zh').toLowerCase();
+        var lang =
+          param === 'en' || param === 'zh' ? param : browser.indexOf('zh') === 0 ? 'zh' : 'en';
+        var button = document.getElementById('lang');
+        function show(next) {
+          lang = next;
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+          document.querySelectorAll('[data-lang]').forEach(function (el) {
+            el.hidden = el.getAttribute('data-lang') !== lang;
+          });
+          button.textContent = lang === 'zh' ? 'English' : '中文';
+          document.title =
+            lang === 'zh'
+              ? '环球扫雷 – 经典扫雷与环球探索 | MineAtlas'
+              : 'MineAtlas – Classic Minesweeper & World Tour';
+          document
+            .querySelector('meta[name="description"]')
+            .setAttribute(
+              'content',
+              lang === 'zh'
+                ? '经典扫雷、纯推理棋盘、互动学院与每日挑战，逐局解锁旅行明信片。无需注册，离线也能玩。'
+                : 'Play classic Minesweeper and No-Guess puzzles, learn with interactive lessons, and unlock illustrated travel postcards. No account required; play offline.',
+            );
+        }
+        button.addEventListener('click', function () {
+          show(lang === 'zh' ? 'en' : 'zh');
+        });
+        show(lang);
+      })();
+    </script>
+  </body>
+</html>
