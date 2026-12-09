@@ -346,6 +346,7 @@
             >
           </div>
           <p class="note" data-soon>即将登陆 App Store 和 Google Play。</p>
+          <p class="note" data-soon-play hidden>即将登陆 Google Play。</p>
         </div>
 
         <div class="screens" aria-label="游戏截图">
@@ -487,6 +488,7 @@
             >
           </div>
           <p class="note" data-soon>Coming soon to the App Store and Google Play.</p>
+          <p class="note" data-soon-play hidden>Coming soon to Google Play.</p>
         </div>
 
         <div class="screens" aria-label="Screenshots">
@@ -631,7 +633,7 @@
     <script>
       (function () {
         // The store pages, filled in once each is live; until then the page says "coming soon".
-        var STORES = { ios: '', android: '' };
+        var STORES = { ios: 'https://apps.apple.com/app/id6843830464', android: '' };
         var ua = navigator.userAgent || '';
         var phone = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : null;
         var params = new URLSearchParams(location.search);
@@ -653,6 +655,12 @@
         if (STORES.ios || STORES.android) {
           document.querySelectorAll('[data-soon]').forEach(function (el) {
             el.hidden = true;
+          });
+        }
+        // Until Google Play has the app, its line stays, but only for it.
+        if (STORES.ios && !STORES.android) {
+          document.querySelectorAll('[data-soon-play]').forEach(function (el) {
+            el.hidden = false;
           });
         }
 
