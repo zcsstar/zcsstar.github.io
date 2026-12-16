@@ -633,7 +633,10 @@
     <script>
       (function () {
         // The store pages, filled in once each is live; until then the page says "coming soon".
-        var STORES = { ios: 'https://apps.apple.com/app/id6843830464', android: '' };
+        var STORES = {
+          ios: 'https://apps.apple.com/app/id6843830464',
+          android: 'https://play.google.com/store/apps/details?id=com.cheez.mineatlas',
+        };
         var ua = navigator.userAgent || '';
         var phone = /iPhone|iPad|iPod/.test(ua) ? 'ios' : /Android/.test(ua) ? 'android' : null;
         var params = new URLSearchParams(location.search);
